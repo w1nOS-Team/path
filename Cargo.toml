@@ -1,0 +1,9 @@
+[package]
+name = "path"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+befli = "3.0.0"
+colors-rs = "1.0.0"
+sbew = {path = "/home/w1n4a/sbew"}
