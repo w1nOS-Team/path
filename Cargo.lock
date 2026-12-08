@@ -4,9 +4,9 @@ version = 4
 
 [[package]]
 name = "befli"
-version = "3.0.0"
+version = "4.0.0-keys"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "acde08422bcb19f2fbe5e7462539117bea13036788a7d22565baa8bb8560ee38"
+checksum = "8174b4315e32a0776c5bbb9fdc1203e1241499ecdb24bbb0a2afcc8f9dca027d"
 dependencies = [
  "colors-rs",
 ]

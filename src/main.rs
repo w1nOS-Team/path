@@ -7,19 +7,25 @@ fn main() {
     let mut fs = befli::new();
     let mut path = PATH::new();
 
-    fs.add("-key")
+    let key = fs
+        .add("-key")
         .add_alias("-k")
         .set_bio("Set key")
-        .set_value(1);
+        .set_value(1)
+        .key();
 
-    fs.add("-val")
+    let val = fs
+        .add("-val")
         .add_alias("-v")
         .set_bio("Set value")
-        .set_value(1);
+        .set_value(1)
+        .key();
 
-    fs.add("-remove")
+    let rm = fs
+        .add("-remove")
         .add_alias("-r")
-        .set_bio("Remove from path");
+        .set_bio("Remove from path")
+        .key();
 
     if fs.args.len() == 1 {
         for i in &path.data {
@@ -30,15 +36,15 @@ fn main() {
 
     fs.gen_help(Green);
 
-    let k = match fs.parse("-key") {
+    let k = match fs.parse(&key) {
         Ok(v) => v[0].clone(),
         Err(_) => {
             return;
         }
     };
 
-    if fs.get_status("-key") && fs.get_status("-val") && !fs.get_status("-remove") {
-        let v = match fs.parse("-val") {
+    if fs.get_status(&key) && fs.get_status(&val) && !fs.get_status(&rm) {
+        let v = match fs.parse(&val) {
             Ok(v) => {
                 if fs::exists(&v[0]).unwrap() {
                     v[0].clone()
@@ -55,7 +61,7 @@ fn main() {
             Ok(_) => println!("Added {}", k.green()),
             Err(e) => println!("{}", e),
         };
-    } else if fs.get_status("-key") && fs.get_status("-remove") {
+    } else if fs.get_status(&key) && fs.get_status(&rm) {
         match path.del(&k) {
             Ok(_) => println!("Deleted {}", k.green()),
             Err(e) => println!("{}", e),
